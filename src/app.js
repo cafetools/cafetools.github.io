@@ -8,7 +8,7 @@ const size=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFi
 const ALIAS={'pdf-merger':'merge-pdf','kb':'compress','umar':'age','byaj':'interest'};
 
 $('#theme').onclick=()=>{const d=document.documentElement,v=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=v;try{localStorage.setItem('theme',v)}catch{}};
-$('#menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#menu').onclick=()=>{const o=$('header nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 
 export const search=q=>{const words=q.toLowerCase().split(/\s+/).filter(w=>w&&!['to','the','a','how','online','free','my'].includes(w)).map(w=>ALIAS[w]||w);if(!q.trim())return [];
  return TOOLS.map(t=>{const name=t.name.toLowerCase(),all=[name,t.id,CATS[t.cat][0],t.keys||'',t.desc].join(' ').toLowerCase();let s=words.every(w=>all.includes(w))?1:0;if(s){if(name.includes(q.toLowerCase()))s+=10;s+=words.filter(w=>name.includes(w)).length*2}if(name===q.toLowerCase())s+=50;return [s,t]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
