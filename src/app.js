@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),root=new URL('.',import.meta.url);
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const store={get(k,d=[]){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const href=t=>new URL(t.id+'/',root).href;
-const card=t=>el('a',{className:'card',href:href(t)},el('b',{textContent:t.name}),el('span',{textContent:t.desc}));
+const card=t=>el('a',{className:'card tool c-'+t.cat,href:href(t)},el('i',{className:'ic dot',textContent:t.name[0]}),el('b',{textContent:t.name}),el('span',{textContent:t.desc}));
 const size=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
 const ALIAS={'pdf-merger':'merge-pdf','kb':'compress','umar':'age','byaj':'interest'};
 
