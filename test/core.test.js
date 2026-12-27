@@ -1,0 +1,17 @@
+import {test} from 'node:test';
+import assert from 'node:assert';
+import {TOOLS} from '../src/tools.js';
+import {emi} from '../src/t-calc.js';
+import {pages} from '../src/t-pdf.js';
+import {roman} from '../src/t-unit.js';
+const run=(id,v={})=>{const t=TOOLS.find(x=>x.id===id);return t.run({...Object.fromEntries(t.f.map(f=>[f.id,typeof f.def==='function'?f.def():f.def])),...v})};
+const val=(id,v,k=0)=>run(id,v).rows[k][1];
+test('EMI',()=>{assert.ok(Math.abs(emi(100000,12,12)-8884.88)<.01);assert.equal(emi(1200,0,12),100)});
+test('percentage and GST',()=>{assert.equal(val('percentage-calculator',{a:'15',b:'200'}),'30');assert.equal(val('gst-calculator',{a:'1180',r:'18',m:'Remove GST'}),'₹1,000')});
+test('age across month ends',()=>{assert.equal(val('age-calculator',{b:'2000-01-31',t:'2000-03-01'}),'0 years, 1 months, 1 days');assert.throws(()=>run('age-calculator',{b:'2030-01-01',t:'2020-01-01'}))});
+test('page ranges',()=>{assert.deepEqual(pages('1,3-5',5),[0,2,3,4]);assert.throws(()=>pages('9',5));assert.throws(()=>pages('a',5))});
+test('units and numbers',()=>{assert.equal(val('celsius-to-fahrenheit',{x:'-40'}),'-40');assert.equal(val('km-to-miles',{x:'1.609344'}),'1');assert.equal(val('binary-to-decimal',{x:'101101'}),'45');assert.equal(roman(1994),'MCMXCIV')});
+test('time zones',()=>assert.match(val('time-zone-converter',{t:'2026-12-27T18:00',a:'Asia/Kolkata',b:'UTC'}),/12:30/));
+test('text',()=>{assert.equal(val('word-counter',{t:'नमस्ते दुनिया, hello world.'}),4);assert.equal(run('text-to-slug',{t:'Hello, World!'}),'hello-world')});
+test('JSON',()=>{assert.equal(run('json-minifier',{t:'{ "a": 1 }'}),'{"a":1}');assert.throws(()=>run('json-formatter',{t:'{'}))});
+test('bad input is rejected',()=>{for(const [id,v] of [['emi-calculator',{p:'0'}],['bmi-calculator',{h:''}],['fraction-calculator',{d:'0'}]])assert.throws(()=>run(id,v))});
