@@ -33,7 +33,12 @@ ${cfg.adsenseClient?`<meta name="google-adsense-account" content="${cfg.adsenseC
 <button class="icon" id="sbtn" aria-label="Search">${icon('search')}</button><button class="icon" id="theme" aria-label="Change theme">${icon('moon')}</button><button class="icon" id="menu" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
 ${searchBox('topsearch','Search all tools')}</div></header>
 <main>${body}</main>
-<footer><div class="wrap"><p><b>CafeTools</b> · Every Tool You Need. All in One Place.</p><p><a href="${r}about/">About Us</a><a href="${r}contact/">Contact Us</a><a href="${r}privacy/">Privacy Policy</a><a href="${r}terms/">Terms and Conditions</a><a href="${r}disclaimer/">Disclaimer</a></p></div></footer></body></html>`;
+<footer><div class="wrap fgrid">
+<div class="fbrand"><a class="logo" href="${r}">${icon('sparkles')}CafeTools</a><p>Every Tool You Need. All in One Place. Free tools that run in your browser.</p><p><a class="fmail" href="mailto:${e(cfg.email)}">${icon('mail')}${e(cfg.email)}</a></p></div>
+<nav class="fcol" aria-label="Popular tools"><h4>Popular Tools</h4><a href="${r}merge-pdf/">Merge PDF</a><a href="${r}image-compressor/">Image Compressor</a><a href="${r}qr-code-generator/">QR Code Generator</a><a href="${r}age-calculator/">Age Calculator</a><a href="${r}emi-calculator/">EMI Calculator</a></nav>
+<nav class="fcol" aria-label="Categories"><h4>Categories</h4><a href="${r}category/pdf/">PDF Tools</a><a href="${r}category/image/">Image Tools</a><a href="${r}category/text/">Text Tools</a><a href="${r}category/calc/">Calculators</a><a href="${r}categories/">All categories</a></nav>
+<nav class="fcol" aria-label="Company"><h4>Company</h4><a href="${r}about/">About Us</a><a href="${r}contact/">Contact Us</a><a href="${r}privacy/">Privacy Policy</a><a href="${r}terms/">Terms and Conditions</a><a href="${r}disclaimer/">Disclaimer</a></nav>
+</div><div class="wrap fbottom"><span>© ${new Date().getFullYear()} CafeTools. All rights reserved.</span><a href="${r}tools/">All tools A to Z</a></div></footer></body></html>`;
  const file=path.join(OUT,route,'index.html');fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,html)}
 
 const HOW={pdf:['Choose or drop your PDF or pictures.','Set the options shown.','Press Process and wait for it to finish.','Download the new file and open it to check.'],image:['Choose or drop your pictures.','Set size, format or quality.','Run the tool.','Compare the preview and download.'],text:['Type or paste your text.','Choose any option shown.','Read the result as it updates.','Copy it or download it as a text file.'],qr:['Enter the details.','Pick colours, size and error correction.','Check the preview and scan it with your phone.','Download PNG or SVG.']};
