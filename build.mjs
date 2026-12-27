@@ -119,5 +119,6 @@ fs.writeFileSync(OUT+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urls
 fs.writeFileSync(OUT+'/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
 if(cfg.adsenseClient)fs.writeFileSync(OUT+'/ads.txt',`google.com, ${cfg.adsenseClient.replace('ca-','')}, DIRECT, f08c47fec0942fa0\n`);
 fs.writeFileSync(OUT+'/.nojekyll','');
+fs.writeFileSync(OUT+'/google16553e4a750d932e.html','google-site-verification: google16553e4a750d932e.html');
 fs.writeFileSync(OUT+'/404.html',`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found | CafeTools</title><h1>Page not found</h1><p><a href="${BASE}">Go to CafeTools</a></p>`);
 console.log(TOOLS.length,'tools,',urls.length,'pages');
